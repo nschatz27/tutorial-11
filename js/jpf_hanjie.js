@@ -91,6 +91,7 @@ function init() {
 }
 
 function swapPuzzle(e) {
+   if (confirm("You will lose all of your work on the puzzle! Continue?")) {
    var puzzleID = e.target.id;
 
    var puzzleTitle = e.target.value;
@@ -112,7 +113,7 @@ function swapPuzzle(e) {
    }
 
    setupPuzzle();
-
+}
 }
 
 function setupPuzzle() {
@@ -127,6 +128,21 @@ function setupPuzzle() {
       // Use a pencil image as the cursor
       puzzleCells[i].style.cursor = "url(../png/jpf_pencil.png), pointer";
    }
+
+   // Check the puzzle solution
+   document.getElementById("hanjieGrid").addEventListener("mouseup",
+   function() {
+      var solved = true;
+      for (var i = 0; i< puzzleCells.length; i++) {
+         if ((puzzleCells[i].className === "filled" && puzzleCells [i].style.backgroundColor !== "rgb(101, 101, 101)")
+         ||
+      (puzzleCells[i].className == "empty" && puzzleCells[i].style.backgroundColor === "rgb(101, 101, 101)")) {
+         solved = false;
+         break;
+      }
+      }
+      if (solved) alert("You Solved the Puzzle");
+   });
 
    // Create object collections of the filled and empty cells
    var filled = document.querySelectorAll("table#hanjieGrid td.filled");
