@@ -57,8 +57,8 @@
 // Run the init() function when page loads
 window.onload = init;
 
-var puzzleCells;
-var cellBackground;
+let puzzleCells;
+let cellBackground;
 
 function init() {
    // Insert the title for the first puzzle
@@ -149,14 +149,20 @@ function setupPuzzle() {
    var empty = document.querySelectorAll("table#hanjieGrid td.empty");
 
    //Create an event listener to highlight incorrect cells
-   document.getElementById("peek").addEventListener("click",
-      function() {
-         // Display incorrect white cells in pink
-         for (var i = 0; i < filled.length; i++) {
-            if (filled[i].style.backgroundColor === "rgb(255, 255, 255)"){
-               filled[i].style.backgroundColor = "rgb(255, 101, 101)";
+    document.getElementById("peek").addEventListener("click",
+        function () {
+            // Display incorrect white cells in pink
+            for (let i = 0; i < filled.length; ++i) {
+                if (filled[i].style.backgroundColor === "rgb(255, 255, 255)") {
+                    filled[i].style.backgroundColor = "rgb(255, 211, 211)";
+                }
             }
-         }
+            // Display incorrect gray cells in red
+            for (let i = 0; i < empty.length; ++i) {
+                if (empty[i].style.backgroundColor === "rgb(101, 101, 101)") {
+                    empty[i].style.backgroundColor = "rgb(255, 101, 101)";
+                }
+            }
 
          // Remove the hints after 0.5 seconds
          setTimeout(
